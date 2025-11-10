@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RiseTogether — Schedule Protests & Actions</title>
+  <meta name="description" content="Organize and schedule peaceful protests, start petitions, collect donations, and read success stories.">
+  <!-- Basic styling (embedded for single-file delivery) -->
+  <style>
+    :root{
+      --accent:#1f7a7a;
+      --accent-2:#ff6b6b;
+      --muted:#6b7280;
+      --card:#ffffff;
+      --bg:#f6fbfb;
+      --radius:12px;
+      --max-width:1100px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:var(--bg);color:#0f172a}
+    .container{max-width:var(--max-width);margin:28px auto;padding:24px}
+
+    header{display:flex;align-items:center;gap:18px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:20px}
+    nav{margin-left:auto}
+    nav a{color:var(--muted);text-decoration:none;margin:0 10px;font-weight:600}
+    nav a.cta{background:var(--accent);color:white;padding:10px 14px;border-radius:10px}
+
+    main{margin-top:22px;display:grid;grid-template-columns:1fr 360px;gap:20px}
+    @media (max-width:920px){main{grid-template-columns:1fr}nav{display:none}}
+
+    .hero{background:linear-gradient(180deg,rgba(255,255,255,0.6),rgba(255,255,255,0.4));padding:28px;border-radius:var(--radius);display:flex;gap:18px;align-items:center}
+    .hero .left{flex:1}
+    .hero h1{margin:0;font-size:28px}
+    .hero p{color:var(--muted);margin-top:6px}
+    .hero .actions{margin-top:12px;display:flex;gap:12px}
+    .btn{padding:10px 14px;border-radius:10px;border:none;font-weight:700;cursor:pointer}
+    .btn.primary{background:var(--accent);color:white}
+    .btn.ghost{background:transparent;border:2px solid var(--accent);color:var(--accent)}
+
+    /* cards */
+    .card{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 6px 14px rgba(15,23,42,0.06)}
+    .upcoming .event{display:flex;gap:12px;padding:12px;border-radius:10px;border:1px solid #eef6f6;margin-bottom:10px}
+    .event .date{min-width:72px;background:#eef9f9;color:var(--accent);padding:8px;border-radius:8px;text-align:center;font-weight:700}
+    .event h4{margin:0}
+    .event p{margin:6px 0 0;color:var(--muted);font-size:13px}
+
+    /* forms */
+    form .row{display:flex;gap:8px}
+    form input, form textarea, form select{width:100%;padding:10px;border-radius:8px;border:1px solid #e6eef0}
+    form label{display:block;font-weight:600;margin-bottom:6px}
+
+    aside{position:relative}
+    .donate{display:flex;flex-direction:column;gap:10px}
+    .donate .amounts{display:flex;gap:8px}
+    .pill{padding:8px 12px;border-radius:999px;border:1px solid #e6eef0;cursor:pointer}
+
+    /* stories */
+    .stories{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    @media (max-width:720px){.stories{grid-template-columns:1fr}}
+    .story{display:flex;gap:10px;align-items:flex-start}
+    .story img{width:84px;height:64px;object-fit:cover;border-radius:8px}
+    .small{font-size:13px;color:var(--muted)}
+
+    footer{margin-top:28px;padding:18px;text-align:center;color:var(--muted)}
+
+    /* hero image */
+    .hero-img{width:280px;height:180px;border-radius:12px;object-fit:cover}
+
+    /* petition list */
+    .petition-list .petition{padding:10px;border-radius:10px;border:1px dashed #e3f1f1;margin-bottom:10px}
+
+    /* simple success badge */
+    .badge{display:inline-block;padding:6px 8px;background:#effaf9;color:var(--accent);border-radius:8px;font-weight:700}
+
+    /* small utilities */
+    .muted{color:var(--muted)}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">RT</div>
+        <div>
+          <div style="font-weight:800">RiseTogether</div>
+          <div style="font-size:13px;color:var(--muted)">organize | mobilize | support</div>
+        </div>
+      </div>
+      <nav aria-label="Main navigation">
+        <a href="#events">Events</a>
+        <a href="#petitions">Petitions</a>
+        <a href="#stories">Success</a>
+        <a href="#about">About</a>
+        <a class="cta" href="#donate">Donate</a>
+      </nav>
+    </header>
+
+    <main>
+      <section>
+        <div class="hero card" role="region" aria-label="Call to action">
+          <div class="left">
+            <h1>Schedule a peaceful protest, start a petition, or support causes you believe in</h1>
+            <p>We provide free scheduling tools, petition templates, donation links, and community stories to help your action succeed.</p>
+            <div class="actions">
+              <a class="btn primary" href="#schedule">Schedule an Event</a>
+              <a class="btn ghost" href="#petitions">Start a Petition</a>
+            </div>
+          </div>
+          <img class="hero-img" src="peacemarch.jpg" alt="Group of people peacefully marching"/>
+        </div>
+
+        <div style="display:flex;gap:14px;margin-top:18px;flex-wrap:wrap">
+          <div class="card" style="flex:1;min-width:240px">
+            <h3>Quick Links</h3>
+            <ul style="padding-left:18px;color:var(--muted)">
+              <li><a href="#schedule">Schedule an Event</a></li>
+              <li><a href="#donate">Donate</a></li>
+              <li><a href="#petitions">Create a Petition</a></li>
+              <li><a href="#stories">Read Success Stories</a></li>
+            </ul>
+          </div>
+
+          <div class="card upcoming" style="width:360px">
+            <h3>Upcoming Events</h3>
+            <div class="event">
+              <div class="date">Nov<br><span style="font-size:22px">18</span></div>
+              <div>
+                <h4>Climate Justice Sit-in</h4>
+                <p class="muted">Central Park — 11:00 AM · Organizer: GreenStudentUnion</p>
+              </div>
+            </div>
+            <div class="event">
+              <div class="date">Dec<br><span style="font-size:22px">03</span></div>
+              <div>
+                <h4>Community Housing Protest</h4>
+                <p class="muted">City Hall Plaza — 2:00 PM · Organizer: TenantsUnited</p>
+              </div>
+            </div>
+            <a href="#events" style="display:inline-block;margin-top:8px;color:var(--accent);font-weight:700">View all events →</a>
+          </div>
+        </div>
+
+        <!-- Schedule form -->
+        <div id="schedule" class="card" style="margin-top:18px">
+          <h3>Schedule a Peaceful Event</h3>
+          <p class="small muted">Use this form to create a public, non-violent gathering. We recommend including accessibility info and an on-site safety marshal.</p>
+          <form onsubmit="event.preventDefault();alert('Event scheduled (demo). Share the event link to invite supporters!')" style="margin-top:12px">
+            <div style="display:flex;gap:12px;flex-wrap:wrap">
+              <div style="flex:1;min-width:200px">
+                <label for="title">Event title</label>
+                <input id="title" required placeholder="Community Sit-in for X" />
+              </div>
+              <div style="width:170px">
+                <label for="date">Date</label>
+                <input type="date" id="date" required />
+              </div>
+              <div style="width:140px">
+                <label for="time">Time</label>
+                <input type="time" id="time" required />
+              </div>
+            </div>
+            <div style="display:flex;gap:12px;margin-top:10px;flex-wrap:wrap">
+              <div style="flex:1;min-width:200px">
+                <label for="location">Location</label>
+                <input id="location" placeholder="Park name, address or meeting point" />
+              </div>
+              <div style="width:220px">
+                <label for="capacity">Estimated attendees</label>
+                <input id="capacity" type="number" min="1" placeholder="50" />
+              </div>
+            </div>
+            <div style="margin-top:10px">
+              <label for="desc">Short description & rules</label>
+              <textarea id="desc" rows="4" placeholder="Describe purpose, accessibility, safety, and contact info"></textarea>
+            </div>
+
+            <div style="display:flex;gap:10px;margin-top:14px">
+              <button class="btn primary" type="submit">Publish Event (demo)</button>
+              <button class="btn" type="button" onclick="this.closest('form').reset()">Reset</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- petitions -->
+        <div id="petitions" class="card" style="margin-top:18px">
+          <h3>Start a Petition</h3>
+          <p class="muted small">Create a short, focused petition. Keep requests realistic and include a clear target and deadline.</p>
+          <form onsubmit="event.preventDefault();alert('Petition created (demo). Share the link to gather signatures!')" style="margin-top:12px">
+            <label for="p-title">Petition Title</label>
+            <input id="p-title" placeholder="Stop the closure of community garden" required />
+
+            <div style="display:flex;gap:12px;margin-top:10px;flex-wrap:wrap">
+              <div style="flex:1;min-width:180px">
+                <label for="target">Target (who)</label>
+                <input id="target" placeholder="Mayor's office, University Board" />
+              </div>
+              <div style="width:160px">
+                <label for="goal">Signature goal</label>
+                <input id="goal" type="number" min="10" placeholder="1000" />
+              </div>
+            </div>
+            <label style="margin-top:10px">Message to signers</label>
+            <textarea rows="4" placeholder="Short message to explain the petition and next steps"></textarea>
+            <div style="margin-top:10px;display:flex;gap:8px">
+              <button class="btn primary" type="submit">Create Petition (demo)</button>
+              <button class="btn" type="button" onclick="this.closest('form').reset()">Reset</button>
+            </div>
+          </form>
+
+          <div style="margin-top:12px" class="petition-list">
+            <div class="petition">
+              <strong>Save Riverside Park</strong>
+              <div class="small muted">Goal: 5,000 · 3,120 signatures</div>
+            </div>
+            <div class="petition">
+              <strong>Restore After-School Funding</strong>
+              <div class="small muted">Goal: 2,000 · 1,824 signatures</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- success stories -->
+        <div id="stories" class="card" style="margin-top:18px">
+          <h3>Success Stories</h3>
+          <p class="muted small">Real actions with measurable wins — learn what worked and adapt for your campaign.</p>
+
+          <div class="stories" style="margin-top:12px">
+            <div class="story">
+              <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=60" alt="Community rally"/>
+              <div>
+                <strong>Community Garden Saved</strong>
+                <div class="small muted">Organizers held a week-long sit-in and presented 3,400 signatures to city council. Outcome: city designated the land a protected green space.</div>
+              </div>
+            </div>
+
+            <div class="story">
+              <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=800&q=60" alt="People celebrating"/>
+              <div>
+                <strong>Fair Park Access Restored</strong>
+                <div class="small muted">A coalition used targeted petitions + a coordinated day of civil presence. Result: concessions secured from the developer.</div>
+              </div>
+            </div>
+
+            <div class="story">
+              <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=60" alt="Speakers and crowd"/>
+              <div>
+                <strong>After-School Programs Reinstated</strong>
+                <div class="small muted">Parents & students organized weekly sit-ins and won a budget reversal after sustained media attention.</div>
+              </div>
+            </div>
+
+            <div class="story">
+              <img src="signs.webp" alt="Group holding signs"/>
+              <div>
+                <strong>Accessibility Upgrades Mandated</strong>
+                <div class="small muted">A combined legal petition & direct action led to structural changes in a public building within 6 months.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- About -->
+        <div id="about" class="card" style="margin-top:18px">
+          <h3>About Us</h3>
+          <p class="muted small">RiseTogether is a volunteer-driven platform that helps organizers plan peaceful actions, collect signatures for change, and raise funds for community-led campaigns. We don't endorse violence — our tools focus on safety, accessibility, and de-escalation.</p>
+
+          <h4 style="margin-top:12px">Core Principles</h4>
+          <ul style="padding-left:18px;color:var(--muted)">
+            <li>Non-violence and safety first</li>
+            <li>Accessibility & inclusion</li>
+            <li>Clear, measurable goals</li>
+            <li>Transparency in funds and outcomes</li>
+          </ul>
+        </div>
+
+      </section>
+
+      <aside>
+        <div id="donate" class="card donate">
+          <h3>Support the Platform</h3>
+          <p class="small muted">Donations help keep the tools free and support organizers' legal and accessibility costs.</p>
+          <div class="amounts">
+            <div class="pill">$10</div>
+            <div class="pill">$25</div>
+            <div class="pill">$50</div>
+            <div class="pill">Other</div>
+          </div>
+          <button class="btn primary" onclick="alert('Redirect to donation processor (demo)')">Donate Now</button>
+
+          <hr style="margin:12px 0;border:none;border-top:1px solid #f0f6f6" />
+
+          <div class="card" style="padding:10px">
+            <h4 style="margin:0">Get Alerts</h4>
+            <p class="small muted">Subscribe for local action alerts.</p>
+            <form onsubmit="event.preventDefault();alert('Subscribed (demo)!')">
+              <input placeholder="Email address" type="email" required style="margin-top:8px" />
+              <div style="display:flex;gap:8px;margin-top:8px">
+                <button class="btn primary">Subscribe</button>
+                <button class="btn" type="button" onclick="this.closest('form').reset()">Clear</button>
+              </div>
+            </form>
+          </div>
+
+          <hr style="margin:12px 0;border:none;border-top:1px solid #f0f6f6" />
+
+          <div class="card" style="padding:10px">
+            <h4 style="margin:0">Contact & Safety</h4>
+            <p class="small muted">For tips on planning safe, legal actions and to request an accessibility coordinator, email: <a href="mailto:help@risetogether.org">help@risetogether.org</a></p>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <div>Built with ❤️ for peaceful civic action · <span class="muted">© RiseTogether 2025</span></div>
+    </footer>
+  </div>
+
+  <!-- small scripts for demo behavior -->
+  <script>
+    // Mobile nav toggle (very small)
+    (function(){
+      // Simple progressive enhancement: convert nav links into a dropdown on small screens
+      window.addEventListener('resize', adjustNav);
+      function adjustNav(){
+        if(window.innerWidth < 920){
+          if(!document.getElementById('mobileMenu')){
+            var nav = document.createElement('div');
+            nav.id='mobileMenu';
+            nav.style.marginTop='12px';
+            document.querySelector('.container').insertBefore(nav, document.querySelector('main'));
+            var html = '<div class="card" style="padding:10px">';
+            html += '<strong>Menu</strong><div style="margin-top:8px">';
+            html += '<a href="#events">Events</a> · <a href="#petitions">Petitions</a> · <a href="#stories">Success</a> · <a href="#about">About</a>';
+            html += '</div></div>';
+            nav.innerHTML = html;
+          }
+        } else {
+          var m = document.getElementById('mobileMenu'); if(m) m.remove();
+        }
+      }
+      adjustNav();
+    })();
+  </script>
+</body>
+</html>
